@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>道路ビルダー</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Road Builder</h2>
+                <p>道路パーツを組み合わせて作成</p>
+            </div>
+            <div class="palette" id="palette">
+                <!-- パレットアイテムはJSで生成されます -->
+            </div>
+            <div class="simulation-panel">
+                <h3>自動生成シミュレーション</h3>
+                <div class="sim-inputs">
+                    <label>直線の使用数: <input type="number" id="sim-limit-straight" value="18" min="0"></label>
+                    <label>曲線の使用数: <input type="number" id="sim-limit-curve" value="12" min="0"></label>
+                    <label>T字の使用数: <input type="number" id="sim-limit-t-junction" value="6" min="0"></label>
+                </div>
+                <button id="btn-simulate" class="primary">▶ シミュレーション開始</button>
+                <div id="sim-status" class="sim-status"></div>
+            </div>
+            <div class="controls">
+                <div class="hint">
+                    <p><strong>ドラッグ</strong>: 移動 (グリッドスナップ)</p>
+                    <p><strong>Shift+ドラッグ</strong>: 微細なベクトル移動</p>
+                    <p><strong>R キー</strong>: 選択パーツを右回転</p>
+                    <p><strong>Backspace</strong>: 選択パーツを削除</p>
+                </div>
+                <button id="btn-rotate">🔄 選択パーツを回転 (R)</button>
+                <button id="btn-delete" class="danger">🗑️ 選択パーツを削除 (Back)</button>
+                <button id="btn-clear">🧹 すべてクリア</button>
+            </div>
+        </aside>
+        <main class="canvas-container">
+            <div id="canvas" class="canvas">
+                <!-- 道路パーツがここに配置される -->
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
